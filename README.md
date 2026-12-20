@@ -7,7 +7,7 @@
   Android 8+ · Java 17 · English / فارسی · <a href="LICENSE">GPL-3.0-or-later</a>
 </p>
 
-[راهنمای فارسی](docs/FA.md) · [Build and test](#build-and-test) · [Change log](CHANGELOG.md) · [Verification](QA_RESULTS.md)
+[راهنمای فارسی](docs/FA.md) · [Build and test](#build-and-test) · [Change log](CHANGELOG.md) · [Verification](QA_RESULTS.md) · [Roadmap](PROJECT_HANDOFF.md)
 
 ## What it does
 

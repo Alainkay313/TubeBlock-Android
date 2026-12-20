@@ -10,6 +10,7 @@ import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Build;
@@ -69,6 +70,7 @@ public class MainActivity extends Activity {
     private String filterScript = "";
     private AlertDialog externalPrompt;
     private View offlinePanel;
+    private String retryUrl;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -99,16 +101,39 @@ public class MainActivity extends Activity {
         configureControls();
         audio = new AudioController(this, webView, readAsset("playback.js"), tools::close);
         downloads = new DownloadController(this, webView, audio, tools::close);
-        findViewById(R.id.offline_retry).setOnClickListener(view -> { audio.navigating(); webView.reload(); });
+        findViewById(R.id.offline_retry).setOnClickListener(view -> retryPage());
         findViewById(R.id.offline_downloads).setOnClickListener(view -> downloads.showDownloads());
         findViewById(R.id.audio_controls_button).setOnClickListener(view -> audio.showControls());
         downloads.restore(savedInstanceState);
 
         if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
-            if (!loadIncomingIntent(getIntent())) webView.loadUrl(HOME_URL);
+            if (!loadIncomingIntent(getIntent())) openPage(HOME_URL);
         }
         downloads.handleIntent(getIntent());
         audio.handleIntent(getIntent());
+    }
+
+    private void openPage(String url) {
+        ConnectivityManager connectivity = getSystemService(ConnectivityManager.class);
+        if (connectivity != null && connectivity.getActiveNetwork() == null) {
+            showUnavailable(url);
+            return;
+        }
+        webView.loadUrl(url);
+    }
+
+    private void showUnavailable(String url) {
+        retryUrl = url;
+        if (!addressBar.hasFocus()) addressBar.setText(url);
+        progressBar.setVisibility(View.GONE);
+        webView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        offlinePanel.setVisibility(View.VISIBLE);
+    }
+
+    private void retryPage() {
+        audio.navigating();
+        if (retryUrl != null) openPage(retryUrl);
+        else webView.reload();
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -151,8 +176,8 @@ public class MainActivity extends Activity {
             tools.close();
             if (webView.canGoForward()) { audio.navigating(); webView.goForward(); }
         });
-        homeButton.setOnClickListener(v -> { tools.close(); audio.navigating(); webView.loadUrl(HOME_URL); });
-        refreshButton.setOnClickListener(v -> { tools.close(); audio.navigating(); webView.reload(); });
+        homeButton.setOnClickListener(v -> { tools.close(); audio.navigating(); openPage(HOME_URL); });
+        refreshButton.setOnClickListener(v -> { tools.close(); retryPage(); });
         pipButton.setOnClickListener(v -> { tools.close(); enterVideoPictureInPicture(); });
         findViewById(R.id.address_go).setOnClickListener(v -> navigateFromAddressBar());
 
@@ -220,7 +245,7 @@ public class MainActivity extends Activity {
         }
         if (BrowserPolicy.inBrowser(url)) {
             audio.navigating();
-            webView.loadUrl(url);
+            openPage(url);
         } else if (BrowserPolicy.offerExternal(url, true, true, false)) {
             confirmExternal(url);
         } else {
@@ -234,7 +259,7 @@ public class MainActivity extends Activity {
         if (data != null && Intent.ACTION_VIEW.equals(intent.getAction())
                 && BrowserPolicy.youtubePage(data.toString())) {
             audio.navigating();
-            webView.loadUrl(data.toString());
+            openPage(data.toString());
             return true;
         }
         return false;
@@ -459,6 +484,7 @@ public class MainActivity extends Activity {
                 Toast.makeText(MainActivity.this, R.string.invalid_link, Toast.LENGTH_SHORT).show();
                 return;
             }
+            retryUrl = null;
             offlinePanel.setVisibility(View.GONE);
             view.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
             if (!addressBar.hasFocus()) addressBar.setText(url);
@@ -491,9 +517,7 @@ public class MainActivity extends Activity {
         @Override
         public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
             if (request.isForMainFrame() && BrowserPolicy.inBrowser(request.getUrl().toString())) {
-                progressBar.setVisibility(View.GONE);
-                view.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
-                offlinePanel.setVisibility(View.VISIBLE);
+                showUnavailable(request.getUrl().toString());
             }
         }
 

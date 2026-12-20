@@ -4,7 +4,7 @@
 
 | Check | Outcome |
 | --- | --- |
-| Host regression tests | 3,334 checks passed. 3,071 URL and package checks, 69 transfer, 66 failure and transport and 128 playback and navigation checks. |
+| Host regression tests | 3,339 checks passed. 3,071 URL and package checks, 74 transfer, 66 failure and transport and 128 playback and navigation checks. |
 | Rhino compatibility | The interpreter passed with JavaBeans, JSR-223, dynamic linking and the JavaScript optimizer hidden from its class loader. |
 | JavaScript | The filter, playback and launch suites passed in simulated environments. |
 | Android build | JDK 17 and Gradle 8.9 produced a separate debug APK, a test APK and a shrunk, unsigned release APK. |

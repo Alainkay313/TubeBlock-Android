@@ -74,7 +74,14 @@ final class Mp4Muxer {
                 buffer.clear();
                 int size = extractor.readSampleData(buffer, 0);
                 long time = extractor.getSampleTime();
-                if (size < 0 || time < 0) throw new IOException("INCOMPLETE");
+                if (size <= 0) throw new IOException("INCOMPLETE");
+                // Drop only audio samples before the presentation window. Shifting all
+                // timestamps would put the actual audio out of sync with the video.
+                if (DownloadRules.isAudioPreroll(track.video, track.samples, time)) {
+                    extractor.advance();
+                    continue;
+                }
+                if (time < 0) throw new IOException("INCOMPLETE");
                 info.set(0, size, time, (flags & MediaExtractor.SAMPLE_FLAG_SYNC) != 0 ? MediaCodec.BUFFER_FLAG_KEY_FRAME : 0);
                 muxer.writeSampleData(track.outputIndex, buffer, info);
                 track.samples++;

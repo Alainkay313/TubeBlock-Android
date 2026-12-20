@@ -10,6 +10,11 @@ final class DownloadRules {
 
     private DownloadRules() { }
 
+    // An MP4 edit list can put AAC encoder priming frames before presentation time zero.
+    static boolean isAudioPreroll(boolean video, long written, long timeUs) {
+        return !video && written == 0 && timeUs < 0 && timeUs >= -100_000L;
+    }
+
     static boolean allowedUrl(String value, boolean mediaOnly) {
         if (value == null || value.length() > 32768) return false;
         try {

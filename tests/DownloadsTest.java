@@ -21,6 +21,11 @@ public final class DownloadsTest {
         throw new AssertionError("Expected failure: " + name);
     }
     public static void main(String[] args) throws Exception {
+        check(DownloadRules.isAudioPreroll(false, 0, -21_333), "Leading AAC encoder delay");
+        check(!DownloadRules.isAudioPreroll(false, 0, 0), "Keep the first audible packet");
+        check(!DownloadRules.isAudioPreroll(true, 0, -21_333), "Never discard a video keyframe");
+        check(!DownloadRules.isAudioPreroll(false, 1, -21_333), "Reject negative time mid-track");
+        check(!DownloadRules.isAudioPreroll(false, 0, -100_001), "Reject implausible preroll");
         for (String url : new String[]{MEDIA, "https://googlevideo.com/file", "https://RR1.GOOGLEVIDEO.COM:443/file"})
             check(DownloadRules.allowedUrl(url, true), "Valid media host");
         for (String url : new String[]{null, "http://rr1.googlevideo.com/file", "https://googlevideo.com.evil.test/f",

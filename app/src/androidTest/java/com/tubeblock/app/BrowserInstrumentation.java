@@ -3,6 +3,7 @@ package com.tubeblock.app;
 import android.app.Activity;
 import android.app.Instrumentation;
 import android.content.Intent;
+import android.net.ConnectivityManager;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.View;
@@ -21,6 +22,12 @@ public final class BrowserInstrumentation extends Instrumentation {
     @Override public void onStart() {
         Bundle result = new Bundle();
         try {
+            ConnectivityManager network = getTargetContext().getSystemService(ConnectivityManager.class);
+            long disconnectBy = SystemClock.elapsedRealtime() + 20000;
+            while (network.getActiveNetwork() != null && SystemClock.elapsedRealtime() < disconnectBy) {
+                SystemClock.sleep(200);
+            }
+            if (network.getActiveNetwork() != null) throw new AssertionError("Emulator is still connected");
             Intent intent = new Intent(getTargetContext(), MainActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             Activity activity = startActivitySync(intent);
