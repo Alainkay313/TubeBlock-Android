@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TubeBlock</string>
+    <string name="back">برگشت</string>
+    <string name="forward">جلو</string>
+    <string name="home">صفحهٔ اصلی YouTube</string>
+    <string name="refresh">بارگذاری دوباره</string>
+    <string name="picture_in_picture">تصویر در تصویر</string>
+    <string name="search_hint">جست‌وجو یا آدرس ویدئو</string>
+    <string name="no_video_for_pip">ابتدا یک ویدئو باز کن.</string>
+    <string name="pip_not_supported">تصویر در تصویر در این دستگاه در دسترس نیست.</string>
+    <string name="offline_heading">صفحه در دسترس نیست</string>
+    <string name="network_error">اتصال اینترنت را بررسی کن و دوباره تلاش کن. همچنان می‌توانی ویدئوهای ذخیره‌شده روی این دستگاه را ببینی.</string>
+    <string name="offline_downloads">باز کردن دانلودها</string>
+    <string name="offline_retry">تلاش دوباره</string>
+    <string name="invalid_link">آدرس امن HTTPS وارد کن یا در YouTube جست‌وجو کن.</string>
+    <string name="external_title">لینک در برنامه‌ای دیگر باز شود؟</string>
+    <string name="external_message">با باز کردن این لینک از TubeBlock خارج می‌شوی و به ‎%1$s‎ می‌روی.</string>
+    <string name="external_open">باز کردن لینک</string>
+    <string name="external_unavailable">برنامه‌ای برای بازکردن این لینک در دسترس نیست.</string>
+</resources>

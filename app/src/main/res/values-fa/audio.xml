@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_listen">پخش در پس‌زمینه</string>
+    <string name="audio_controls">کنترل صدا</string>
+    <string name="audio_seek">موقعیت پخش</string>
+    <string name="audio_no_video">برای پخش صدا در پس‌زمینه، ابتدا یک ویدئوی YouTube باز کن.</string>
+    <string name="audio_manual_resume">ادامهٔ خودکار ویدئو ممکن نشد. برای ادامه، دکمهٔ پخش را بزن.</string>
+    <string name="audio_options">تنظیمات صدا</string>
+    <string name="audio_channel">صدای پس‌زمینه</string>
+    <string name="audio_auto">ادامهٔ صدا هنگام خروج</string>
+    <string name="audio_help">راهنمای پخش پس‌زمینه</string>
+    <string name="audio_loading">آماده‌سازی صدا…</string>
+    <string name="audio_playing">صدا در حال پخش است؛ برای کنترل بزن</string>
+    <string name="audio_paused">صدا موقتاً متوقف است</string>
+    <string name="audio_ended">پخش صدا تمام شد</string>
+    <string name="audio_stopped">صدایی در حال پخش نیست</string>
+    <string name="audio_play">پخش</string>
+    <string name="audio_pause">مکث</string>
+    <string name="audio_stop">توقف صدا</string>
+    <string name="audio_rewind">۱۵ ثانیه عقب</string>
+    <string name="audio_forward">۱۵ ثانیه جلو</string>
+    <string name="audio_back_video">بازگشت به ویدئو</string>
+    <string name="audio_saved">گوش‌دادن با صفحهٔ خاموش</string>
+    <string name="audio_speed">سرعت پخش</string>
+    <string name="audio_speed_value">سرعت پخش: %1$s</string>
+    <string name="audio_speed_unavailable">این سرعت برای این فایل پشتیبانی نشد. سرعت روی %1$s باقی ماند.</string>
+    <string name="audio_focus_wait">پخش به‌دلیل استفادهٔ برنامه‌ای دیگر از صدا متوقف شد. وقتی آماده بودی «پخش» را بزن.</string>
+    <string name="audio_start_error">اندروید نتوانست پخش پس‌زمینه را شروع کند. اپ را باز نگه دار و دوباره «پخش در پس‌زمینه» را بزن. جزئیات خطا در «کنترل صدا» موجود است.</string>
+    <string name="audio_playback_error">پخش صدا ادامه پیدا نکرد. برای تلاش دوباره یا کپی جزئیات خطا، «کنترل صدا» را باز کن.</string>
+    <string name="audio_pip_hint">برای تصویر در تصویر، ابتدا «بازگشت به ویدئو» را بزن.</string>
+    <string name="audio_help_text">یک ویدئوی ضبط‌شدهٔ YouTube را پخش کن و بعد صفحه را قفل کن یا به برنامه‌ای دیگر برو. «ادامهٔ صدا هنگام خروج» به‌صورت پیش‌فرض فعال است. انتقال به پخش پس‌زمینه ممکن است چند ثانیه طول بکشد.\n\nبرای شروع مستقیم، «پخش در پس‌زمینه» را بزن و پیش از خروج صبر کن تا صدا شروع شود. از کنترل صدا، اعلان یا کنترل صفحهٔ قفل برای مکث، ادامه، جابه‌جایی یا توقف استفاده کن. برای دیدن تصویر، «بازگشت به ویدئو» را بزن. در حالت صدا، ویدئوی مرورگر متوقف می‌ماند.\n\nبرای گوش‌دادن آفلاین، از «دانلودها» یک MP4 ذخیره‌شده را انتخاب کن و «گوش‌دادن با صفحهٔ خاموش» را بزن. از «سرعت پخش» یکی از سرعت‌های ۰٫۷۵×، ۱×، ۱٫۲۵×، ۱٫۵×، ۱٫۷۵× یا ۲× را انتخاب کن. سرعت آفلاین ذخیره می‌شود؛ تغییر آن در حالت مکث، پس از زدن «پخش» اعمال می‌شود. ویدئوهای آنلاین همچنان اینترنت لازم دارند.\n\nبستن صفحه یا کنارزدن اپ از برنامه‌های اخیر، پخش فعال را متوقف نمی‌کند. Force stop، دکمهٔ توقف برنامه‌های فعال اندروید یا راه‌اندازی دوبارهٔ گوشی، پخش را متوقف می‌کند. پخشِ در حالت مکث پس از ده دقیقه بسته می‌شود.\n\nتماس، پخش رسانه در برنامه‌ای دیگر یا جداشدن هدفون می‌تواند صدا را متوقف کند. محدودیت باتری گوشی هم ممکن است پخش را قطع کند. پخش زنده و ویدئوهای خصوصی یا محدودشده پشتیبانی نمی‌شوند.</string>
+</resources>

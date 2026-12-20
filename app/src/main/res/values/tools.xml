@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tools_title">TubeBlock tools</string>
+    <string name="tools_open">Open tools</string>
+    <string name="tools_close">Close tools</string>
+    <string name="tools_browser">BROWSER</string>
+    <string name="tools_go">Search or open address</string>
+</resources>

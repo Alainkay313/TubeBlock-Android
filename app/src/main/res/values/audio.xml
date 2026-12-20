@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_listen">Listen in background</string>
+    <string name="audio_controls">Audio controls</string>
+    <string name="audio_seek">Playback position</string>
+    <string name="audio_no_video">Open a YouTube video before starting background audio.</string>
+    <string name="audio_manual_resume">Could not resume the video automatically. Tap Play when ready.</string>
+    <string name="audio_options">Audio options</string>
+    <string name="audio_channel">Background audio</string>
+    <string name="audio_auto">Continue audio when leaving</string>
+    <string name="audio_help">Background audio help</string>
+    <string name="audio_loading">Preparing audio…</string>
+    <string name="audio_playing">Audio playing · tap for controls</string>
+    <string name="audio_paused">Audio paused</string>
+    <string name="audio_ended">Audio finished</string>
+    <string name="audio_stopped">No audio playing</string>
+    <string name="audio_play">Play</string>
+    <string name="audio_pause">Pause</string>
+    <string name="audio_stop">Stop audio</string>
+    <string name="audio_rewind">−15 s</string>
+    <string name="audio_forward">+15 s</string>
+    <string name="audio_back_video">Back to video</string>
+    <string name="audio_saved">Listen with screen off</string>
+    <string name="audio_speed">Playback speed</string>
+    <string name="audio_speed_value">Playback speed: %1$s</string>
+    <string name="audio_speed_unavailable">This speed is unavailable for this file. Speed kept at %1$s.</string>
+    <string name="audio_focus_wait">Paused because another app is using audio. Tap Play to continue when ready.</string>
+    <string name="audio_start_error">Android could not start background audio. Keep TubeBlock open and tap Listen in background again. Error details are available in Audio controls.</string>
+    <string name="audio_playback_error">Audio could not continue. Open Audio controls to retry or copy Error details.</string>
+    <string name="audio_pip_hint">Choose Back to video before opening picture-in-picture.</string>
+    <string name="audio_help_text">Play a recorded YouTube video, then lock the screen or switch apps. Continue audio when leaving is enabled by default. Moving from video to background audio can take a few seconds.\n\nFor a predictable start, tap Listen in background and wait for Audio playing before leaving. Use Audio controls, the notification or lock-screen controls to pause, play, seek or stop. Use Back to video to watch again. While audio mode is active the browser video stays paused.\n\nTo listen offline, open Downloads, tap a saved MP4, then Listen with screen off. Tap Playback speed to choose 0.75×, 1×, 1.25×, 1.5×, 1.75× or 2×. Your offline speed is remembered. Changes while paused take effect when you press Play. Online videos still need internet.\n\nClosing the browser screen or swiping the app from Recents keeps active audio playing. Force stop, Android’s active-app Stop button, or restarting the phone stops playback. Paused audio closes after ten minutes.\n\nCalls, another media app or unplugged headphones can pause audio. Phone battery restrictions may also interrupt playback. Live, private or restricted videos are not supported.</string>
+</resources>

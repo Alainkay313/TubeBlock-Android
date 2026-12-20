@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.tubeblock.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.tubeblock.app'
+        minSdk 26
+        targetSdk 35
+        versionCode 10
+        testInstrumentationRunner 'com.tubeblock.app.BrowserInstrumentation'
+        versionName '1.6.0'
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-debug'
+        }
+
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // WebPlaybackSnapshot parses JSON directly. The extractor exposes it only at runtime.
+    implementation 'com.github.TeamNewPipe:nanojson:e9d656ddb49a412a5a0a5d5ef20ca7ef09549996'
+    implementation('com.github.teamnewpipe:NewPipeExtractor:v0.26.5') {
+        // Rhino's JSR-223 bridge requires javax.script, which Android does not provide.
+        // The extractor uses Rhino directly; it does not use this optional bridge.
+        exclude group: 'org.mozilla', module: 'rhino-engine'
+    }
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs_nio:2.1.5'
+}

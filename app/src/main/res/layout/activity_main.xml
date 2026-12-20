@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:id="@+id/browser_container" android:layout_width="match_parent" android:layout_height="match_parent">
+        <WebView android:id="@+id/web_view" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <ScrollView android:id="@+id/offline_panel" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:background="#F0F4FB"
+            android:visibility="gone" android:fillViewport="true" android:clickable="true">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:gravity="center" android:paddingHorizontal="24dp"
+                android:paddingTop="24dp" android:paddingBottom="84dp">
+                <ImageView android:layout_width="68dp" android:layout_height="68dp"
+                    android:src="@drawable/ic_launcher" android:importantForAccessibility="no" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:text="@string/offline_heading" android:textStyle="bold"
+                    android:textColor="#152744" android:textSize="22sp" android:gravity="center"
+                    android:accessibilityLiveRegion="polite" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" android:maxWidth="320dp" android:gravity="center"
+                    android:text="@string/network_error" android:textSize="16sp" android:textColor="#455D81" />
+                <Button android:id="@+id/offline_downloads" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_marginTop="20dp"
+                    android:backgroundTint="#2355E8" android:text="@string/offline_downloads"
+                    android:textAllCaps="false" android:textColor="#FFFFFF" android:minHeight="56dp" />
+                <Button android:id="@+id/offline_retry" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" style="?android:attr/borderlessButtonStyle"
+                    android:textColor="#1949C3" android:textAllCaps="false" android:minHeight="48dp"
+                    android:text="@string/offline_retry" />
+            </LinearLayout>
+        </ScrollView>
+        <ProgressBar android:id="@+id/progress_bar" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="2dp" android:max="100"
+            android:progressTint="#2355E8" android:visibility="gone" />
+    </FrameLayout>
+    <FrameLayout android:id="@+id/fullscreen_container" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:background="#000000" android:visibility="gone" />
+    <FrameLayout android:id="@+id/tools_layer" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:background="#180B1630" android:visibility="gone"
+        android:clickable="true" android:importantForAccessibility="no">
+        <LinearLayout android:id="@+id/tools_panel" android:layout_width="360dp" android:layout_height="600dp"
+            android:layout_gravity="bottom|end" android:layout_marginEnd="16dp" android:layout_marginBottom="84dp"
+            android:orientation="vertical" android:background="@drawable/tools_panel_background"
+            android:elevation="16dp" android:clickable="true">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                android:orientation="horizontal" android:gravity="center_vertical" android:background="#2355E8"
+                android:paddingStart="18dp" android:paddingEnd="4dp">
+                <ImageView android:layout_width="20dp" android:layout_height="20dp"
+                    android:src="@drawable/ic_tools_tools" android:importantForAccessibility="no" />
+                <TextView android:id="@+id/tools_heading" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginStart="10dp" android:text="@string/tools_title"
+                    android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" android:focusable="true" android:focusableInTouchMode="true" />
+                <ImageButton android:id="@+id/tools_close" android:layout_width="48dp" android:layout_height="48dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_tools_close"
+                    android:padding="12dp" android:contentDescription="@string/tools_close" />
+            </LinearLayout>
+            <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                android:fillViewport="true" android:clipToPadding="false">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:paddingTop="8dp" android:paddingBottom="12dp">
+                    <LinearLayout android:id="@+id/offline_actions" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical">
+                        <Button android:id="@+id/offline_button" style="@style/ToolsRow"
+                            android:text="@string/download_button" android:drawableStart="@drawable/ic_tool_download" />
+                        <Button android:id="@+id/offline_help_button" style="@style/ToolsRow"
+                            android:text="@string/downloads_button" android:drawableStart="@drawable/ic_tool_folder" />
+                    </LinearLayout>
+                    <TextView android:id="@+id/download_status" style="@style/ToolsStatus" android:visibility="gone" />
+                    <LinearLayout android:id="@+id/audio_actions" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical">
+                        <Button android:id="@+id/audio_button" style="@style/ToolsRow"
+                            android:text="@string/audio_listen" android:drawableStart="@drawable/ic_tool_headphones" />
+                        <Button android:id="@+id/audio_controls_button" style="@style/ToolsRow"
+                            android:text="@string/audio_controls" android:drawableStart="@drawable/ic_tool_controls" />
+                        <Button android:id="@+id/audio_options" style="@style/ToolsRow"
+                            android:text="@string/audio_options" android:drawableStart="@drawable/ic_tool_settings" />
+                    </LinearLayout>
+                    <TextView android:id="@+id/audio_status" style="@style/ToolsStatus" android:visibility="gone" />
+                    <Button android:id="@+id/pip_button" style="@style/ToolsRow"
+                        android:text="@string/picture_in_picture" android:drawableStart="@drawable/ic_tool_pip" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E8EDF5"
+                        android:layout_marginHorizontal="16dp" android:layout_marginTop="8dp" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:paddingHorizontal="18dp" android:paddingTop="12dp" android:paddingBottom="4dp"
+                        android:text="@string/tools_browser" android:textSize="12sp" android:textStyle="bold" android:textColor="#627390" />
+                    <LinearLayout android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="48dp"
+                        android:orientation="horizontal" android:layoutDirection="ltr" android:paddingHorizontal="12dp">
+                        <ImageButton android:id="@+id/back_button" style="@style/ToolsNavigation" android:src="@drawable/ic_tools_back" android:contentDescription="@string/back" />
+                        <ImageButton android:id="@+id/forward_button" style="@style/ToolsNavigation" android:src="@drawable/ic_tools_forward" android:contentDescription="@string/forward" />
+                        <ImageButton android:id="@+id/home_button" style="@style/ToolsNavigation" android:src="@drawable/ic_tools_home" android:contentDescription="@string/home" />
+                        <ImageButton android:id="@+id/refresh_button" style="@style/ToolsNavigation" android:src="@drawable/ic_tools_refresh" android:contentDescription="@string/refresh" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/tools_search_background"
+                        android:layout_marginHorizontal="16dp" android:layout_marginTop="6dp">
+                        <EditText android:id="@+id/address_bar" android:importantForAutofill="no" android:layout_width="0dp" android:layout_height="48dp"
+                            android:layout_weight="1" android:background="@android:color/transparent" android:hint="@string/search_hint"
+                            android:imeOptions="actionGo" android:inputType="textUri" android:singleLine="true"
+                            android:paddingHorizontal="12dp" android:selectAllOnFocus="true" android:textColor="#233451"
+                            android:textColorHint="#637590" android:textSize="13sp" />
+                        <ImageButton android:id="@+id/address_go" android:layout_width="48dp" android:layout_height="48dp"
+                            android:src="@drawable/ic_tools_go" android:tint="#2355E8" android:padding="12dp"
+                            android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/tools_go" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+    </FrameLayout>
+    <ImageButton android:id="@+id/tools_button" android:layout_width="56dp" android:layout_height="56dp"
+        android:layout_gravity="bottom|end" android:layout_marginEnd="16dp" android:layout_marginBottom="16dp"
+        android:background="@drawable/tools_button_background" android:elevation="12dp" android:padding="16dp"
+        android:src="@drawable/ic_tools_tools" android:contentDescription="@string/tools_open" />
+</FrameLayout>

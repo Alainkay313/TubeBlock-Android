@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <title>TubeBlock</title>
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #09152e;
+      color: #fff;
+      font-family: system-ui, sans-serif;
+    }
+    h1 { margin: 0; font-size: clamp(24px, 9vmin, 42px); letter-spacing: -.035em; }
+    svg { display: block; width: 2.6em; height: 2.6em; margin: 0 auto .45em; }
+    span { color: #79dfd5; }
+    @media (prefers-reduced-motion: no-preference) {
+      h1 { animation: arrive .55s ease-out both; }
+      #play { animation: reveal .55s .22s ease-out both; }
+    }
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(8px); }
+    }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateX(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <h1>
+    <svg viewBox="0 0 108 108" aria-hidden="true">
+      <path fill="#2355e8" d="M54 5 98 20V51Q98 83 54 103Q10 83 10 51V20Z"/>
+      <path fill="#79dfd5" d="M54 103Q10 83 10 51V20L19 17V51Q19 80 54 103Z"/>
+      <path id="play" fill="white" d="M44 30 78 51 44 72Z"/>
+    </svg>
+    Tube<span>Block</span>
+  </h1>
+</body>
+</html>

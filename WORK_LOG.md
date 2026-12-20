@@ -1,0 +1,9 @@
+# Work log
+
+## 2026-12-20 · 1.6.0
+
+- Reviewed the Android manifest, build scripts, browser, download history and audio handoff, media pipeline, dependencies and test coverage.
+- Added offline navigation and history controls, tightened browser boundaries and improved audio speed and handoff. Replaced the startup sequence with a short app logo.
+- Separated debug installs, pinned the Gradle distribution checksum and added host, build, lint and emulator jobs. Source archives for dependencies can be reproduced by checksum.
+- Local host tests, debug and unsigned release builds, test APK compilation, debug signature and alignment passed. Lint reported 11 warnings and no errors. See [QA results](QA_RESULTS.md).
+- Public source repository [Alainkay313/TubeBlock-Android](https://github.com/Alainkay313/TubeBlock-Android). No production-signed APK or store deployment. Live media and physical-device behavior remain unverified.
