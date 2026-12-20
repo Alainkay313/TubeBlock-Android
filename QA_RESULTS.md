@@ -13,7 +13,9 @@
 
 Reproduce the checks with the [build instructions](README.md#build-and-test). Debug signing proves package integrity only. Production signing and distribution are outside the workflow.
 
-## Emulator coverage
+## Android 15 emulator results
+
+[Android CI at 90d4d86](https://github.com/Alainkay313/TubeBlock-Android/actions/runs/50696925949) passed on 20 December 2026. The offline panel, Downloads and Retry controls, WebView access settings and the floating tools panel passed on a disconnected emulator.
 
 The browser instrumentation runs on an offline API 35 emulator. It checks that the error panel exposes Downloads and Retry, that WebView permissions are restricted and that the tools panel opens and closes. With a disposable emulator, run `./gradlew :app:assembleDebug :app:assembleDebugAndroidTest` followed by `bash tools/emulator-test.sh`. See [Android CI](https://github.com/Alainkay313/TubeBlock-Android/actions/workflows/android.yml) for the results of each commit.
 
