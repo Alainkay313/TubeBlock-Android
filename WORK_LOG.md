@@ -7,3 +7,4 @@
 - Separated debug installs, pinned the Gradle distribution checksum and added host, build, lint and emulator jobs. Source archives for dependencies can be reproduced by checksum.
 - Local host tests, debug and unsigned release builds, test APK compilation, debug signature and alignment passed. Lint reported 11 warnings and no errors. See [QA results](QA_RESULTS.md).
 - Public source repository [Alainkay313/TubeBlock-Android](https://github.com/Alainkay313/TubeBlock-Android). No production-signed APK or store deployment. Live media and physical-device behavior remain unverified.
+- CI follow-up. The initial runner lacked sdkmanager on PATH. Use its preinstalled API 35 and Build Tools 34.0.0 and expose the SDK tool directories explicitly.
